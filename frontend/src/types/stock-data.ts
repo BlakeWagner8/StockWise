@@ -7,7 +7,7 @@ export interface StockData {
     industry?: string | null;
 }
 
-export interface HistoricalStockData {
+export interface HistoricalPriceData {
     date: string;
     open: number;
     high: number;

@@ -1,6 +1,6 @@
 import type {
     StockData,
-    HistoricalStockData
+    HistoricalPriceData
 } from "../types/stock-data";
 
 async function getErrorMessage(
@@ -84,7 +84,7 @@ export async function getStock(
 export async function getHistoricalPrices(
     ticker: string,
     period: string = "1y"
-): Promise<HistoricalStockData[]> {
+): Promise<HistoricalPriceData[]> {
 
     const params = new URLSearchParams({ period });
 
