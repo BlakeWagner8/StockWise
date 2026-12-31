@@ -1,4 +1,3 @@
-
 import type { TrendingStock } from "../../types/home";
 
 interface TrendingTickersProps {
@@ -6,10 +5,7 @@ interface TrendingTickersProps {
   onSelectTicker: (ticker: string) => void;
 }
 
-function TrendingTickers({
-  stocks,
-  onSelectTicker,
-}: TrendingTickersProps) {
+function TrendingTickers({ stocks, onSelectTicker }: TrendingTickersProps) {
   return (
     <section className="trending-section">
       <div className="subsection-heading">
@@ -30,9 +26,7 @@ function TrendingTickers({
             onClick={() => onSelectTicker(stock.ticker)}
           >
             <div className="ticker-card-top">
-              <div className="ticker-avatar">
-                {stock.ticker.slice(0, 1)}
-              </div>
+              <div className="ticker-avatar">{stock.ticker.slice(0, 1)}</div>
               <span
                 className={`stock-change ${
                   stock.positive ? "positive" : "negative"

@@ -1,13 +1,10 @@
-
 import type { MarketNarrative } from "../../types/home";
 
 interface TodaysNarrativesProps {
   narratives: MarketNarrative[];
 }
 
-function TodaysNarratives({
-  narratives,
-}: TodaysNarrativesProps) {
+function TodaysNarratives({ narratives }: TodaysNarrativesProps) {
   return (
     <section className="content-panel narratives-panel">
       <div className="panel-heading">

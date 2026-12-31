@@ -1,4 +1,3 @@
-
 import {
   CartesianGrid,
   Line,
@@ -68,8 +67,7 @@ function HistoricalPriceChart({
               <XAxis
                 dataKey="date"
                 tickFormatter={(value) =>
-                  typeof value === "string" ||
-                  typeof value === "number"
+                  typeof value === "string" || typeof value === "number"
                     ? new Date(value).toLocaleDateString()
                     : ""
                 }
@@ -79,8 +77,7 @@ function HistoricalPriceChart({
 
               <Tooltip
                 labelFormatter={(value) =>
-                  typeof value === "string" ||
-                  typeof value === "number"
+                  typeof value === "string" || typeof value === "number"
                     ? new Date(value).toLocaleDateString()
                     : ""
                 }

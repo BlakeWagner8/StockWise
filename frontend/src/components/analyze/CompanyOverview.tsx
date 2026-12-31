@@ -1,4 +1,3 @@
-
 import type { StockData } from "../../types/stock-data";
 
 interface CompanyOverviewProps {
@@ -12,22 +11,13 @@ function CompanyOverview({ stock }: CompanyOverviewProps) {
 
       <p>Ticker: {stock.ticker}</p>
 
-      <p>
-        Current Price:{" "}
-        {stock.current_price ?? "Unavailable"}
-      </p>
+      <p>Current Price: {stock.current_price ?? "Unavailable"}</p>
 
-      <p>
-        Currency: {stock.currency ?? "Unavailable"}
-      </p>
+      <p>Currency: {stock.currency ?? "Unavailable"}</p>
 
-      <p>
-        Sector: {stock.sector ?? "Unavailable"}
-      </p>
+      <p>Sector: {stock.sector ?? "Unavailable"}</p>
 
-      <p>
-        Industry: {stock.industry ?? "Unavailable"}
-      </p>
+      <p>Industry: {stock.industry ?? "Unavailable"}</p>
     </section>
   );
 }

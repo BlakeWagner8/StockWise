@@ -177,3 +177,22 @@ def test_stock_history_provider_unavailable(monkeypatch):
     response = client.get("/stocks/MSFT/history?period=1y")
 
     assert response.status_code == 503
+
+
+def test_stock_history_unexpected_error_returns_500(monkeypatch):
+    def raise_unexpected_error(ticker, period="1y", start=None, end=None):
+        raise RuntimeError("Unexpected failure.")
+
+    monkeypatch.setattr(
+        stocks,
+        "get_historical_prices",
+        raise_unexpected_error
+    )
+
+    response = client.get("/stocks/MSFT/history?period=1y")
+
+    assert response.status_code == 500
+    assert response.json()["detail"] == (
+        "An unexpected error occurred while fetching historical stock data: "
+        "Unexpected failure."
+    )

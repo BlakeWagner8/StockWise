@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Header from "./components/layout/Header";
 import Home from "./pages/Home";
@@ -11,37 +10,36 @@ function App() {
   const [selectedTicker, setSelectedTicker] = useState("");
 
   function handleAnalyzeTicker(ticker: string) {
-    setSelectedTicker(ticker);
+    setSelectedTicker(ticker.trim().toUpperCase());
     setActivePage("Analyze");
   }
 
   function navigate(page: Page) {
     setActivePage(page);
+
+    // Opening Analyze directly from the navigation
+    // should start with an empty search.
+    if (page === "Analyze" || page === "Home") {
+      setSelectedTicker("");
+    }
   }
 
   return (
     <div className="app">
-      <Header
-        activePage={activePage}
-        onNavigate={navigate}
-      />
+      <Header activePage={activePage} onNavigate={navigate} />
 
       {activePage === "Home" ? (
         <Home onAnalyzeTicker={handleAnalyzeTicker} />
       ) : activePage === "Analyze" ? (
-        <AnalyzeStock />
+        <AnalyzeStock initialTicker={selectedTicker} />
       ) : (
         <main className="placeholder-page">
           <div className="eyebrow">STOCKWISE</div>
           <h1>{activePage}</h1>
           <p>
-            This section is part of the StockWise roadmap.
-            We'll build it next.
+            This section is part of the StockWise roadmap. We'll build it next.
           </p>
-          <button
-            className="primary-button"
-            onClick={() => navigate("Home")}
-          >
+          <button className="primary-button" onClick={() => navigate("Home")}>
             Return home
           </button>
         </main>

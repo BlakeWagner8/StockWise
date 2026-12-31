@@ -1,158 +1,149 @@
-import { useState } from "react";
-import {
-    getStock,
-    getHistoricalPrices
-} from "../services/stockApi";
+import { useCallback, useEffect, useState } from "react";
 
-import type {
-    StockData,
-    HistoricalPriceData
-} from "../types/stock-data";
+import { getStock, getHistoricalPrices } from "../services/stockApi";
+
+import type { StockData, HistoricalPriceData } from "../types/stock-data";
+
 import CompanyOverview from "../components/analyze/CompanyOverview";
 import HistoricalPriceChart, {
   type HistoricalPeriod,
 } from "../components/analyze/HistoricalPriceChart";
 
-function AnalyzeStock() {
-    const [ticker, setTicker] = useState("");
-    const [stock, setStock] = useState<StockData | null>(null);
-    const [historicalPrices, setHistoricalPrices] =
-        useState<HistoricalPriceData[]>([]);
+interface AnalyzeStockProps {
+  initialTicker: string;
+}
 
-    const [period, setPeriod] = useState<HistoricalPeriod>("1y");
+function AnalyzeStock({ initialTicker }: AnalyzeStockProps) {
+  const [ticker, setTicker] = useState("");
+  const [stock, setStock] = useState<StockData | null>(null);
+  const [historicalPrices, setHistoricalPrices] = useState<
+    HistoricalPriceData[]
+  >([]);
 
-    const [loading, setLoading] = useState(false);
-    const [historyLoading, setHistoryLoading] = useState(false);
+  const [period, setPeriod] = useState<HistoricalPeriod>("1y");
 
-    const [error, setError] = useState<string | null>(null);
-    const [historyError, setHistoryError] =
-        useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
 
-    async function loadHistoricalPrices(
-        stockTicker: string,
-        selectedPeriod: string
-    ) {
-        setHistoryLoading(true);
-        setHistoryError(null);
+  const [error, setError] = useState<string | null>(null);
+  const [historyError, setHistoryError] = useState<string | null>(null);
 
-        try {
-            const result = await getHistoricalPrices(
-                stockTicker,
-                selectedPeriod
-            );
+  const loadHistoricalPrices = useCallback(
+    async (stockTicker: string, selectedPeriod: HistoricalPeriod) => {
+      setHistoryLoading(true);
+      setHistoryError(null);
 
-            setHistoricalPrices(result);
-        } catch (err) {
-            setHistoricalPrices([]);
+      try {
+        const result = await getHistoricalPrices(stockTicker, selectedPeriod);
 
-            setHistoryError(
-                err instanceof Error
-                    ? err.message
-                    : "Unable to retrieve historical prices."
-            );
-        } finally {
-            setHistoryLoading(false);
-        }
-    }
-
-    async function handleSearch() {
-        const normalizedTicker = ticker.trim().toUpperCase();
-
-        if (!normalizedTicker) {
-            setError("Please enter a stock ticker.");
-            return;
-        }
-
-        if (!/^[A-Z0-9.^=-]{1,15}$/.test(normalizedTicker)) {
-            setError("Please enter a valid stock ticker.");
-            return;
-        }
-
-        setLoading(true);
-        setError(null);
-        setStock(null);
+        setHistoricalPrices(result);
+      } catch (err) {
         setHistoricalPrices([]);
-        setHistoryError(null);
 
-        try {
-            const result = await getStock(normalizedTicker);
+        setHistoryError(
+          err instanceof Error
+            ? err.message
+            : "Unable to retrieve historical prices.",
+        );
+      } finally {
+        setHistoryLoading(false);
+      }
+    },
+    [],
+  );
 
-            setStock(result);
-            setTicker(normalizedTicker);
+  const searchStock = useCallback(
+    async (stockTicker: string, selectedPeriod: HistoricalPeriod) => {
+      const normalizedTicker = stockTicker.trim().toUpperCase();
 
-            await loadHistoricalPrices(
-                normalizedTicker,
-                period
-            );
-        } catch (err) {
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : "An unexpected error occurred."
-            );
-        } finally {
-            setLoading(false);
-        }
+      if (!normalizedTicker) {
+        setError("Please enter a stock ticker.");
+        return;
+      }
+
+      if (!/^[A-Z0-9.^=-]{1,15}$/.test(normalizedTicker)) {
+        setError("Please enter a valid stock ticker.");
+        return;
+      }
+
+      setLoading(true);
+      setError(null);
+      setStock(null);
+      setHistoricalPrices([]);
+      setHistoryError(null);
+
+      try {
+        const result = await getStock(normalizedTicker);
+
+        setStock(result);
+        setTicker(normalizedTicker);
+
+        await loadHistoricalPrices(normalizedTicker, selectedPeriod);
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "An unexpected error occurred.",
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [loadHistoricalPrices],
+  );
+
+  useEffect(() => {
+    if (initialTicker) {
+      setTicker(initialTicker);
+      void searchStock(initialTicker, "1y");
     }
+  }, [initialTicker, searchStock]);
 
-    async function handlePeriodChange(
-    selectedPeriod: HistoricalPeriod
-    ) {
+  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void searchStock(ticker, period);
+  }
+
+  async function handlePeriodChange(selectedPeriod: HistoricalPeriod) {
     setPeriod(selectedPeriod);
 
     if (stock) {
-        await loadHistoricalPrices(
-        stock.ticker,
-        selectedPeriod
-        );
+      await loadHistoricalPrices(stock.ticker, selectedPeriod);
     }
-    }
+  }
 
-    return (
-        <main>
-            <h1>Analyze a Stock</h1>
+  return (
+    <main>
+      <h1>Analyze a Stock</h1>
 
-            <div>
-            <input
-                type="text"
-                placeholder="Enter a ticker (e.g. MSFT)"
-                value={ticker}
-                onChange={(e) =>
-                setTicker(e.target.value.toUpperCase())
-                }
-                onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                    void handleSearch();
-                }
-                }}
-            />
+      <form onSubmit={handleSearch}>
+        <input
+          type="text"
+          placeholder="Enter a ticker (e.g. MSFT)"
+          value={ticker}
+          onChange={(event) => setTicker(event.target.value.toUpperCase())}
+        />
 
-            <button
-                onClick={handleSearch}
-                disabled={loading}
-            >
-                {loading ? "Searching..." : "Search"}
-            </button>
-            </div>
+        <button type="submit" disabled={loading}>
+          {loading ? "Searching..." : "Search"}
+        </button>
+      </form>
 
-            {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{error}</p>}
 
-            {stock && (
-            <>
-                <CompanyOverview stock={stock} />
+      {stock && (
+        <>
+          <CompanyOverview stock={stock} />
 
-                <HistoricalPriceChart
-                historicalPrices={historicalPrices}
-                period={period}
-                loading={historyLoading}
-                error={historyError}
-                onPeriodChange={handlePeriodChange}
-                />
-            </>
-            )}
-        </main>
-    );
-
+          <HistoricalPriceChart
+            historicalPrices={historicalPrices}
+            period={period}
+            loading={historyLoading}
+            error={historyError}
+            onPeriodChange={handlePeriodChange}
+          />
+        </>
+      )}
+    </main>
+  );
 }
 
 export default AnalyzeStock;

@@ -73,7 +73,9 @@
   font-weight: 600;
   padding: 31px 0 28px;
   border-bottom: 3px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
   white-space: nowrap;
 }
 
@@ -99,7 +101,7 @@
 }
 
 .profile-button:hover {
-  background: #DCE7DC;
+  background: #dce7dc;
 }
 
 .mobile-menu-toggle {
@@ -107,7 +109,6 @@
   border: none;
   background: transparent;
 }
-
 
 /* =========================================
    HOME PAGE / WELCOME
@@ -149,7 +150,7 @@
 }
 
 .welcome-section .eyebrow {
-  color: #C4D2C3;
+  color: #c4d2c3;
 }
 
 .eyebrow-line {
@@ -169,13 +170,13 @@
 }
 
 .welcome-section h1 span {
-  color: #C6D5C5;
+  color: #c6d5c5;
   font-style: italic;
 }
 
 .welcome-description {
   max-width: 490px;
-  color: #D0DAD2;
+  color: #d0dad2;
   font-size: 14px;
   line-height: 1.75;
 }
@@ -211,7 +212,7 @@
 }
 
 .stock-search input::placeholder {
-  color: #A0AAA3;
+  color: #a0aaa3;
 }
 
 .stock-search input:focus-visible {
@@ -243,11 +244,10 @@
 }
 
 .search-hint {
-  color: #AFC0B3;
+  color: #afc0b3;
   font-size: 10px;
   margin-top: 11px;
 }
-
 
 /* Decorative welcome graphic */
 
@@ -295,7 +295,7 @@
 }
 
 .decoration-symbol {
-  color: #D4DFC9;
+  color: #d4dfc9;
   font-family: Georgia, serif;
   font-size: 55px;
   line-height: 1;
@@ -303,7 +303,7 @@
 
 .decoration-caption {
   text-align: center;
-  color: #D0DAD2;
+  color: #d0dad2;
   font-size: 9px;
   line-height: 1.5;
   letter-spacing: 0.5px;
@@ -336,7 +336,6 @@
   height: 5px;
 }
 
-
 /* =========================================
    MARKET OVERVIEW
 ========================================= */
@@ -368,7 +367,7 @@
 }
 
 .preview-label {
-  border: 1px solid #E0E4DA;
+  border: 1px solid #e0e4da;
   border-radius: 30px;
   padding: 6px 11px;
   color: var(--text-secondary);
@@ -415,7 +414,6 @@
   font-size: 15px;
 }
 
-
 /* =========================================
    TRENDING TICKERS
 ========================================= */
@@ -434,12 +432,15 @@
   background: var(--white);
   text-align: left;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
 }
 
 .ticker-card:hover {
   transform: translateY(-3px);
-  border-color: #C9D6C9;
+  border-color: #c9d6c9;
   box-shadow: var(--shadow-card);
 }
 
@@ -514,7 +515,7 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-  border-top: 1px solid #EFF0EB;
+  border-top: 1px solid #eff0eb;
   margin-top: 16px;
   padding-top: 12px;
 }
@@ -529,7 +530,6 @@
   font-size: 12px;
   font-weight: 700;
 }
-
 
 /* =========================================
    MARKET MOVERS / NARRATIVES
@@ -575,7 +575,7 @@
 }
 
 .mover-group + .mover-group {
-  border-left: 1px solid #EFF0EB;
+  border-left: 1px solid #eff0eb;
   padding-left: 19px;
 }
 
@@ -594,12 +594,17 @@
 }
 
 .mover-row {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 12px 0;
-  border-top: 1px solid #F0F1EC;
+  border: 0;
+  border-top: 1px solid #f0f1ec;
+  background: transparent;
+  color: inherit;
+  text-align: left;
 }
 
 .mover-row > div:first-child {
@@ -636,7 +641,6 @@
   font-weight: 700;
 }
 
-
 /* Today's narratives */
 
 .narratives-panel .panel-heading {
@@ -645,7 +649,7 @@
 
 .narrative-item {
   padding: 14px 0;
-  border-top: 1px solid #F0F1EC;
+  border-top: 1px solid #f0f1ec;
 }
 
 .narrative-meta {
@@ -681,7 +685,6 @@
   line-height: 1.6;
   margin: 0;
 }
-
 
 /* =========================================
    FOOTER / PLACEHOLDER PAGES
@@ -728,7 +731,6 @@
 .primary-button {
   padding: 0 22px;
 }
-
 
 /* =========================================
    RESPONSIVE ADJUSTMENTS
@@ -809,12 +811,12 @@
   .nav-link {
     text-align: left;
     padding: 13px 2px;
-    border-bottom: 1px solid #F0F1EC;
+    border-bottom: 1px solid #f0f1ec;
     font-size: 13px;
   }
 
   .nav-link-active {
-    border-bottom-color: #F0F1EC;
+    border-bottom-color: #f0f1ec;
     color: var(--sage);
   }
 
@@ -909,7 +911,7 @@
 
   .mover-group + .mover-group {
     border-left: none;
-    border-top: 1px solid #EFF0EB;
+    border-top: 1px solid #eff0eb;
     padding: 14px 0 0;
   }
 
